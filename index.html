@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nocturne Café | Berlin</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --bg-darker: #0a0a0a;
+      --bg-card: #1e1e1e;
+      --text-primary: #e0e0e0;
+      --text-secondary: #a0a0a0;
+      --accent: #8b5cf6;
+      --accent-light: #a78bfa;
+      --border: 1px solid rgba(255, 255, 255, 0.1);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-dark: #f8f9fa;
+        --bg-darker: #e9ecef;
+        --bg-card: #ffffff;
+        --text-primary: #212529;
+        --text-secondary: #6c757d;
+        --accent: #6f42c1;
+        --accent-light: #8a63d2;
+        --border: 1px solid rgba(0, 0, 0, 0.1);
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    @supports (font-variation-settings: normal) {
+      body {
+        font-family: 'InterVariable', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.5rem; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    a:hover {
+      color: var(--accent-light);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(20, 20, 20, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      transition: var(--transition);
+    }
+
+    @media (prefers-color-scheme: light) {
+      header {
+        background-color: rgba(248, 249, 250, 0.8);
+      }
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      fill: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-primary);
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 6rem 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(0,0,0,0.8) 100%);
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards 0.3s;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--text-primary), var(--accent-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      color: var(--text-secondary);
+    }
+
+    .cta-button {
+      display: inline-block;
+      background-color: var(--accent);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(139, 92, 246, 0.4);
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--text-primary);
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translate(-50%, 0);
+      }
+      40% {
+        transform: translate(-50%, -10px);
+      }
+      60% {
+        transform: translate(-50%, -5px);
+      }
+    }
+
+    /* About Section */
+    .about {
+      padding: 6rem 0;
+      background-color: var(--bg-darker);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .about-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: fadeInLeft 1s forwards 0.3s;
+    }
+
+    @keyframes fadeInLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .about-text {
+      opacity: 0;
+      transform: translateX(20px);
+      animation: fadeInRight 1s forwards 0.3s;
+    }
+
+    @keyframes fadeInRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Menu Section */
+    .menu {
+      padding: 6rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background-color: var(--accent);
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      padding: 0.5rem 1rem;
+      border: var(--border);
+      border-radius: 50px;
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-button.active {
+      background-color: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .menu-item {
+      background-color: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .menu-item:nth-child(1) { animation: fadeInUp 0.5s forwards 0.2s; }
+    .menu-item:nth-child(2) { animation: fadeInUp 0.5s forwards 0.4s; }
+    .menu-item:nth-child(3) { animation: fadeInUp 0.5s forwards 0.6s; }
+    .menu-item:nth-child(4) { animation: fadeInUp 0.5s forwards 0.8s; }
+    .menu-item:nth-child(5) { animation: fadeInUp 0.5s forwards 1.0s; }
+    .menu-item:nth-child(6) { animation: fadeInUp 0.5s forwards 1.2s; }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-item h3 {
+      font-size: 1.25rem;
+    }
+
+    .menu-item-price {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .menu-item-description {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .menu-item-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Reservation Section */
+    .reservation {
+      padding: 6rem 0;
+      background-color: var(--bg-darker);
+      position: relative;
+    }
+
+    .reservation::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(0,0,0,0.7) 100%);
+      z-index: 1;
+    }
+
+    .reservation-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .reservation-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: 0;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards 0.3s;
+    }
+
+    @media (min-width: 768px) {
+      .reservation-content {
+        margin-right: 5%;
+      }
+    }
+
+    .reservation-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      background-color: rgba(30, 30, 30, 0.8);
+      padding: 2rem;
+      border-radius: 12px;
+      border: var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (prefers-color-scheme: light) {
+      .reservation-form {
+        background-color: rgba(255, 255, 255, 0.8);
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.75rem;
+      border: var(--border);
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .submit-button {
+      background-color: var(--accent);
+      color: white;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-button:hover {
+      background-color: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      padding: 4rem 0 2rem;
+      background-color: var(--bg-darker);
+      border-top: var(--border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .footer-column h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-column a {
+      color: var(--text-secondary);
+    }
+
+    .footer-column a:hover {
+      color: var(--text-primary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background-color: var(--accent);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: var(--border);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--bg-darker);
+        padding: 5rem 2rem 2rem;
+        transition: var(--transition);
+        z-index: 1001;
+      }
+
+      nav.active {
+        right: 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .reservation-content {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo" aria-label="Nocturne Café Home">
+        <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" fill="currentColor"/></svg>
+        <span>Nocturne</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#reservation">Reserve</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <img src="https://live.staticflickr.com/8045/8097785752_e0518d847e_b.jpg" alt="Interior of Nocturne Café with warm lighting and modern design" class="hero-bg" loading="lazy">
+      <div class="hero-content container">
+        <h1>Experience Berlin's Night in a Cup</h1>
+        <p>Discover our handcrafted coffee, artisanal pastries, and a cozy atmosphere perfect for work, dates, or unwinding after dark.</p>
+        <a href="#reservation" class="cta-button">Reserve Your Table</a>
+      </div>
+      <div class="scroll-indicator">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="currentColor"/></svg>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image">
+            <img src="https://live.staticflickr.com/175/425722965_b08197b827_b.jpg" alt="Our barista crafting a perfect espresso" loading="lazy">
+          </div>
+          <div class="about-text">
+            <h2>Crafted with Passion Since 2018</h2>
+            <p>Nocturne Café was born from a love for Berlin's vibrant nightlife and the art of coffee. Our founders, two night owls with a background in specialty coffee, wanted to create a space where the city's energy meets the comfort of a well-brewed cup.</p>
+            <p>We source our beans directly from small farms in Colombia and Ethiopia, roasting them in-house to bring out unique flavor profiles. Our menu is a blend of classic German café culture and international influences, with a focus on quality and creativity.</p>
+            <p>Whether you're here for our signature "Berlin Midnight" latte or our famous cardamom buns, we promise an experience that's as memorable as the city itself.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Menu</h2>
+          <p>Seasonal ingredients, locally sourced, globally inspired.</p>
+        </div>
+        <div class="menu-tabs">
+          <button class="tab-button active" data-tab="coffee">Coffee</button>
+          <button class="tab-button" data-tab="food">Food</button>
+          <button class="tab-button" data-tab="drinks">Drinks</button>
+        </div>
+        <div id="coffee" class="menu-grid tab-content">
+          <div class="menu-item">
+            <img src="https://live.staticflickr.com/2893/33704324481_838a6d2a23_b.jpg" alt="Flat White with latte art" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Flat White</h3>
+              <span class="menu-item-price">€4.20</span>
+            </div>
+            <p class="menu-item-description">Smooth and velvety, made with our signature espresso and microfoam milk. A perfect balance of strength and creaminess.</p>
+          </div>
+          <div class="menu-item">
+            <img src="https://live.staticflickr.com/7345/13610569685_fd92f96f23_b.jpg" alt="Nocturne Cold Brew" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Nocturne Cold Brew</h3>
+              <span class="menu-item-price">€5.50</span>
+            </div>
+            <p class="menu-item-description">12-hour slow-steeped cold brew, served over ice. Notes of chocolate and caramel. Available with oat or regular milk.</p>
+          </div>
+          <div class="menu-item">
+            <img src="https://live.staticflickr.com/8514/8564995905_3ecd00c28b_b.jpg" alt="Espresso" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Espresso</h3>
+              <span class="menu-item-price">€2.80</span>
+            </div>
+            <p class="menu-item-description">Single or double shot of our house blend. Rich, full-bodied, with a hint of citrus.</p>
+          </div>
+          <div class="menu-item">
+            <img src="https://live.staticflickr.com/65535/52739388882_be61b34099_b.jpg" alt="Cardamom Bun" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Cardamom Bun</h3>
+              <span class="menu-item-price">€4.50</span>
+            </div>
+            <p class="menu-item-description">Swedish-inspired sweet bun with cardamom and pearl sugar. Best enjoyed with a coffee.</p>
+          </div>
+          <div class="menu-item">
+            <img src="https://live.staticflickr.com/8639/16667505546_0d77bca062_b.jpg" alt="Berlin Avocado Toast" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Berlin Avocado Toast</h3>
+              <span class="menu-item-price">€9.80</span>
+            </div>
+            <p class="menu-item-description">Sourdough toast with smashed avocado, cherry tomatoes, chili flakes, and a poached egg. Vegan option available.</p>
+          </div>
+          <div class="menu-item">
+            <img src="https://live.staticflickr.com/1042/747894168_8d33505dfe_b.jpg" alt="Matcha Latte" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Matcha Latte</h3>
+              <span class="menu-item-price">€5.90</span>
+            </div>
+            <p class="menu-item-description">Ceremonial grade matcha from Japan, whisked with steamed oat milk. Earthy, creamy, and energizing.</p>
+          </div>
+        </div>
+        <div id="food" class="menu-grid tab-content" style="display: none;">
+          <div class="menu-item">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%232b3252'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%230e1222'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'1600'%20height%3D'900'%20fill%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E" alt="Berlin Cheesecake" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Berlin Cheesecake</h3>
+              <span class="menu-item-price">€6.00</span>
+            </div>
+            <p class="menu-item-description">Our take on the classic German Käsekuchen. Light, fluffy, and slightly tangy. Served with berry compote.</p>
+          </div>
+          <div class="menu-item">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%232b3252'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%230e1222'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'1600'%20height%3D'900'%20fill%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E" alt="Full Berlin Breakfast" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Full Berlin Breakfast</h3>
+              <span class="menu-item-price">€14.50</span>
+            </div>
+            <p class="menu-item-description">Two eggs any style, crispy bacon, German sausage, sautéed mushrooms, grilled tomato, and sourdough toast.</p>
+          </div>
+          <div class="menu-item">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%232b3252'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%230e1222'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'1600'%20height%3D'900'%20fill%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E" alt="Nocturne Buddha Bowl" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Nocturne Buddha Bowl</h3>
+              <span class="menu-item-price">€12.80</span>
+            </div>
+            <p class="menu-item-description">Quinoa, roasted sweet potatoes, avocado, chickpeas, pickled red cabbage, and tahini dressing. Vegan and gluten-free.</p>
+          </div>
+        </div>
+        <div id="drinks" class="menu-grid tab-content" style="display: none;">
+          <div class="menu-item">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%232b3252'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%230e1222'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'1600'%20height%3D'900'%20fill%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E" alt="Berlin Craft Beer" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Berlin Craft Beer</h3>
+              <span class="menu-item-price">€6.00</span>
+            </div>
+            <p class="menu-item-description">Local IPA from BRLO Brewery. Hoppy, citrusy, and refreshing. Ask for our rotating tap selection.</p>
+          </div>
+          <div class="menu-item">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%232b3252'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%230e1222'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'1600'%20height%3D'900'%20fill%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E" alt="Nocturne Gin Tonic" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Nocturne Gin Tonic</h3>
+              <span class="menu-item-price">€9.50</span>
+            </div>
+            <p class="menu-item-description">Monkey 47 gin, premium tonic, rosemary, and a twist of grapefruit. Served in a large balloon glass.</p>
+          </div>
+          <div class="menu-item">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%232b3252'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%230e1222'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'1600'%20height%3D'900'%20fill%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E" alt="Berlin Hot Chocolate" class="menu-item-image" loading="lazy">
+            <div class="menu-item-header">
+              <h3>Berlin Hot Chocolate</h3>
+              <span class="menu-item-price">€5.50</span>
+            </div>
+            <p class="menu-item-description">Rich dark chocolate, steamed milk, and a dollop of whipped cream. Topped with marshmallows and cocoa powder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservation" class="reservation">
+      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%232b3252'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%230e1222'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'1600'%20height%3D'900'%20fill%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E" alt="Nocturne Café at night, outside view with warm lighting" class="reservation-bg" loading="lazy">
+      <div class="container">
+        <div class="reservation-content">
+          <h2>Reserve Your Experience</h2>
+          <p>We're open every day from 7 AM to 2 AM. Walk-ins are welcome, but reservations guarantee your spot. Perfect for groups, dates, or solo work sessions.</p>
+          <form class="reservation-form" id="reservationForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required aria-required="true">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required aria-required="true">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required aria-required="true" min="2023-11-01">
+              </div>
+              <div class="form-group">
+                <label for="time">Time</label>
+                <select id="time" name="time" required aria-required="true">
+                  <option value="" disabled selected>Select time</option>
+                  <option value="07:00">7:00 AM</option>
+                  <option value="08:00">8:00 AM</option>
+                  <option value="09:00">9:00 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="17:00">5:00 PM</option>
+                  <option value="18:00">6:00 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                  <option value="22:00">10:00 PM</option>
+                  <option value="23:00">11:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="guests">Number of Guests</label>
+              <select id="guests" name="guests" required aria-required="true">
+                <option value="1">1 person</option>
+                <option value="2">2 people</option>
+                <option value="3">3 people</option>
+                <option value="4">4 people</option>
+                <option value="5">5 people</option>
+                <option value="6+">6+ people (contact us)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Special Requests</label>
+              <textarea id="message" name="message" rows="3" placeholder="Allergies, seating preferences, or special occasions..."></textarea>
+            </div>
+            <button type="submit" class="submit-button">Reserve Now</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>Nocturne Café</h3>
+          <p>Kreuzberg, Berlin<br>Germany</p>
+          <p>Open
